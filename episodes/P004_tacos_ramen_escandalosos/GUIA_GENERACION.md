@@ -4,8 +4,8 @@
 - **Formato:** Formato 2: Recreación de Caricaturas en Split-Screen (Dual-Screen 1080x612 arriba + 1080x1276 abajo con transición a Pantalla Completa 1080x1920 en el segundo 16.20).
 - **Episodio de origen:** *Escandalosos* (*We Bare Bears*), Temporada 1: "El Camión de Comida" (*Food Truck*). Diálogo original latino con Pardo, Panda y Polar intentando conseguir tacos de ramen en la feria gastronómica.
 - **Duración final:** **`20.00 segundos`** (`14 planos de cocina en video .mp4` · promedio `1.43 s/corte` · `1080x1920` a `30 fps`).
-- **Clip animado superior:** [`projects/P004_tacos_ramen_escandalosos/assets/cartoon_top.mp4`](file:///Users/leidycalderon/Documents/resetasfenbaru/projects/P004_tacos_ramen_escandalosos/assets/cartoon_top.mp4) (`1080x612 px`, `30 fps`, audio estéreo latino a `volumen 0.95`, finaliza exactamente en `16.20 s`).
-- **Proyecto HyperFrames:** [`projects/P004_tacos_ramen_escandalosos/`](file:///Users/leidycalderon/Documents/resetasfenbaru/projects/P004_tacos_ramen_escandalosos/)
+- **Clip animado superior:** `projects/P004_tacos_ramen_escandalosos/assets/cartoon_top.mp4` (`1080x612 px`, `30 fps`, audio estéreo latino a `volumen 0.95`, finaliza exactamente en `16.20 s`).
+- **Proyecto HyperFrames:** `projects/P004_tacos_ramen_escandalosos/`
 
 ---
 

@@ -21,6 +21,7 @@ import sys
 # ==============================================================================
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_FLOW_DIR = os.path.join(PROJECT_DIR, "assets_flow")
+GRADED_FLOW_DIR = os.path.join(ASSETS_FLOW_DIR, "graded")
 PROJECT_SFX_DIR = os.path.join(PROJECT_DIR, "assets", "sfx")
 
 # Selector de Formato: 'formato_1' (Full 9:16 POV ASMR) o 'formato_2' (Split-Screen Caricaturas)
@@ -113,11 +114,21 @@ def ensure_sfx_file(sfx_name):
     return None
 
 
-def find_asset(code, preferred_kind="video"):
-    """Prioriza .mp4 si preferred_kind=='video', y .png/.jpg si preferred_kind=='image'."""
-    if not os.path.exists(ASSETS_FLOW_DIR):
+def _match_in_dir(search_dir, rel_prefix, code_lower, order):
+    """Busca el primer archivo que coincida con `code_lower` en `search_dir`."""
+    if not os.path.exists(search_dir):
         return None, None
-    files = sorted(os.listdir(ASSETS_FLOW_DIR))
+    files = sorted(os.listdir(search_dir))
+    for exts, kind in order:
+        for fname in files:
+            nl = fname.lower()
+            if (nl.startswith(code_lower + ".") or nl.startswith(code_lower + "_")) and os.path.splitext(nl)[1] in exts:
+                return f"{rel_prefix}/{fname}", kind
+    return None, None
+
+
+def find_asset(code, preferred_kind="video"):
+    """Prioriza assets_flow/graded/ si existe y .mp4/.png según preferred_kind."""
     code_lower = code.lower()
     video_exts = (".mp4", ".mov", ".webm")
     image_exts = (".png", ".jpg", ".jpeg", ".webp")
@@ -127,12 +138,10 @@ def find_asset(code, preferred_kind="video"):
         if preferred_kind == "video"
         else [(image_exts, "image"), (video_exts, "video")]
     )
-    for exts, kind in order:
-        for fname in files:
-            nl = fname.lower()
-            if (nl.startswith(code_lower + ".") or nl.startswith(code_lower + "_")) and os.path.splitext(nl)[1] in exts:
-                return f"assets_flow/{fname}", kind
-    return None, None
+    graded_hit = _match_in_dir(GRADED_FLOW_DIR, "assets_flow/graded", code_lower, order)
+    if graded_hit[0]:
+        return graded_hit
+    return _match_in_dir(ASSETS_FLOW_DIR, "assets_flow", code_lower, order)
 
 
 def build_html(include_bgm=False):

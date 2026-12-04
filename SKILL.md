@@ -3,9 +3,11 @@ name: cocina-audiovisual-flow
 description: "Diseño, generación, ensamblaje y packaging de episodios de cocina fotorrealista vertical (9:16) en Google Flow (Nano Banana Pro + Veo 3.1) y HyperFrames. Domina la Matriz 2x2: Formato 1 (POV Editorial ASMR, 18-30s) y Formato 2 (Recreación de Caricaturas en Split-Screen con expansión fullscreen, 18-25s), combinables con Estilo A (100% Video .mp4) o Estilo B (Híbrido: Imágenes Consecutivas Jump-Cuts + Clips de Video .mp4 con librería Foley). Aplica el protocolo de continuidad acumulativa (ANCHOR vacío al iniciar estación y Regla L17 Step-Anchor Chaining adjuntando el plano anterior S(N-1) cuando el plato va a mitad), normalización foley a -10 dB y Ficha de Publicación completa."
 ---
 
-# Cocina Audiovisual Flow (`cocina-audiovisual-flow`) — v2.0
+# Cocina Audiovisual Flow (`cocina-audiovisual-flow`) — v2.1
 
 Manual maestro y especificación operativa en equipo para la producción, edición en HyperFrames y packaging de episodios de cocina fotorrealista de alto impacto visual y sonoro (YouTube Shorts, Instagram Reels y TikTok).
+
+> **¿Vas a producir Formato 3 (Personajes Alimenticios 3D Parlantes / Facebook Reels `100K–500K`)?** Usa la skill hermana incluida en este mismo repositorio: [`personajes-cocina-3d/SKILL.md`](./personajes-cocina-3d/SKILL.md) y su guía de estrategia y propuestas [`personajes-cocina-3d/references/ESTRATEGIA_FACEBOOK_100K_500K.md`](./personajes-cocina-3d/references/ESTRATEGIA_FACEBOOK_100K_500K.md).
 
 ---
 
@@ -138,6 +140,11 @@ y Estilo (A o B)           + Encadenar S(N-1) [+]     Veo 3.1 / Jump-Cuts       
    python3 scripts/process_clips.py --project projects/<nombre_proyecto>
    ```
    *(Crea backup inmutable en `originals_raw/` y nivela todos los `.mp4` a `-10.0 dBFS` usando aceleración por hardware `aac_at` en macOS).*
+3. *(Recomendado para color comercial vivo)* Ejecutar el etalonaje cinematográfico hacia `assets_flow/graded/` sin tocar crudos ni audio:
+   ```bash
+   python3 scripts/color_grade.py --project projects/<nombre_proyecto> --preset inteligente
+   ```
+   *(Presets: `inteligente` — `pale_pop` en `S01–S07` y `golden_pop` desde `--golden-from S08`, `pixar`, `natural`)*.
 
 ### Fase 4: Ensamblaje Híbrido o Puro en HyperFrames
 1. Configurar `assemble.py` a partir de [ASSEMBLE_TEMPLATE.py](./templates/ASSEMBLE_TEMPLATE.py).
@@ -173,4 +180,7 @@ npx hyperframes render projects/<nombre_proyecto> --quality delivery --output pr
 - **[ASSEMBLE_TEMPLATE.py](./templates/ASSEMBLE_TEMPLATE.py):** Ensamblador universal HyperFrames (Full/Split + Video/Imagen con SFX).
 - **[FICHA_PUBLICACION_TEMPLATE.md](./templates/FICHA_PUBLICACION_TEMPLATE.md):** Plantilla lista para copiar y pegar al subir a YouTube/TikTok/Reels.
 - **[assets/sfx/](./assets/sfx/):** Librería oficial de 8 efectos Foley percusivos en `.wav` para imágenes consecutivas.
-- **[episodes/](./episodes/):** Biblioteca viva de episodios producidos por el equipo.
+- **[scripts/color_grade.py](./scripts/color_grade.py):** Etalonaje cinematográfico calibrado (`inteligente`, `pixar`, `natural`) hacia `assets_flow/graded/`.
+- **[scripts/extract_frame.py](./scripts/extract_frame.py):** Extracción rápida de fotogramas de portada/verificación sin subtítulos.
+- **[personajes-cocina-3d/](./personajes-cocina-3d/SKILL.md):** Skill completa **v1.3.0** para **Formato 3 (Personajes 3D Parlantes)** + estrategia Facebook `100K–500K` y banco de propuestas `P030+`.
+- **[episodes/](./episodes/):** Biblioteca viva de episodios producidos por el equipo (`P001`–`P029`).

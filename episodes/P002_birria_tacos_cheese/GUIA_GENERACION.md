@@ -3,7 +3,7 @@
 - **Fecha:** 2026-10-19
 - **Formato:** Formato 1: Cocina POV Editorial ASMR (1080x1920 Full 9:16, 50mm f/2.0 a 4500K, foley envolvente a -10 dB, cero rostros).
 - **Inspiración:** `@culturaglotona`, `@cookingWITHfred`, `@alenakhmil`.
-- **Proyecto HyperFrames:** [`projects/P002_birria_tacos_cheese/`](file:///Users/leidycalderon/Documents/resetasfenbaru/projects/P002_birria_tacos_cheese/)
+- **Proyecto HyperFrames:** `projects/P002_birria_tacos_cheese/`
 - **Duración final:** **`20.00 segundos`** (`16 planos de video .mp4` · promedio `1.25 s/corte` · `1080x1920` a `30 fps`).
 
 ---

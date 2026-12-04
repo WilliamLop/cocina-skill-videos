@@ -3,7 +3,7 @@
 - **Fecha:** 2026-10-20
 - **Formato:** Formato 1: Cocina POV Editorial ASMR (1080x1920 Full 9:16, 50mm f/2.0 a 4500K, foley envolvente a -10 dB, cero rostros).
 - **Duración final:** **`30.00 segundos`** (`21 planos de video .mp4` · promedio `1.43 s/corte` · `1080x1920` a `30 fps`).
-- **Proyecto HyperFrames:** [`projects/P003_ramen_tonkotsu_chashu/`](file:///Users/leidycalderon/Documents/resetasfenbaru/projects/P003_ramen_tonkotsu_chashu/)
+- **Proyecto HyperFrames:** `projects/P003_ramen_tonkotsu_chashu/`
 
 ---
 

@@ -159,6 +159,20 @@ def main():
             })
             continue
 
+        # Protección canónica: Silencio digital (< -30 dBFS) no debe amplificarse
+        # para evitar chirridos digitales o zumbidos de IA ensordecedores.
+        if orig_peak < -30.0:
+            report.append({
+                "file": fname,
+                "meta": f"{meta['width']}x{meta['height']}@{meta['fps']}fps",
+                "dur": f"{meta['duration']}s",
+                "orig_peak": f"{orig_peak:.1f} dB",
+                "adj": "0.0 dB",
+                "final_peak": f"{orig_peak:.1f} dB",
+                "status": "🔇 Silencio digital preservado (sin foley audible)",
+            })
+            continue
+
         # 4. Cálculo de Ajuste
         diff = args.target_peak - orig_peak
         needs_adj = abs(diff) > args.tolerance
